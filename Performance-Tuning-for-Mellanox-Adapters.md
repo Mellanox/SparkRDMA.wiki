@@ -158,8 +158,7 @@ which will cause performance degradation.  Running mlnx\_tune requires superuser
     2017-08-16 14:47:18,777 INFO System info file: /tmp/mlnx_tune_170816_144716.log
     ```
 
-* After running the mlnx\_tune command, it is **highly** recommended to set the cpuList parameter (described above)
-within spark.conf file using the NUMA cores associated with the Mellanox device.
+* After running the mlnx\_tune command, it is **highly** recommended to set the cpuList parameter (described in [Configuration Properties](https://github.com/Mellanox/SparkRDMA/wiki/Configuration-Properties)) within spark.conf file using the NUMA cores associated with the Mellanox device.
 
     ```
     Local CPUs list [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
