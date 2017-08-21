@@ -1,8 +1,8 @@
 #### SparkRDMA has several runtime properties that can be set within spark.conf or added to the command line of the run:
 
 #### General Properties
-| Property Name                          | Default  | Description |
-| :-------------                         | :-----:  | :---------- |
+| Property Name                          | Default  | Description                                   |
+| :-------------                         | :-----:  | :-------------------------------------------- |
 |spark.shuffle.rdma.driverPort           | (random) | Port the RDMA driver instance will listen on.
 |spark.shuffle.rdma.executorPort         | (random) | Port the RDMA executor instances will listen on.
 |spark.shuffle.rdma.portMaxRetries       | 16       | Maximum number of attempts to bind to an RDMA port before failing.  Each retry will increment the previously attempted port number by 1.  This value applies to both the RDMA driverPort and RDMA executorPort.
