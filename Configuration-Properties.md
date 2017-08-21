@@ -30,4 +30,4 @@
 |spark.shuffle.rdma.shuffleWriteChunkSize| 128k     | Size of the interim buffers used in the shuffle writer. Only relevant for ChunkedAgg.
 |spark.shuffle.rdma.shuffleWriteFlushSize| 256k     | Threshold size where chunks are flushed into storage.  Relevant only for ChunkedAgg.
 |spark.shuffle.rdma.shuffleWriteBlockSize| 8m       | The storage block size used for the shuffle writer.  When using ChunkedAgg, it's the size of each memory buffer used to store ShuffleWrite data. In “Wrapper” mode, it's the size of each file mapping – e.g. a 120MB file is broken down into 8MB sized file mappings.
-|spark.shuffle.rdma.shuffleWriteMaxInMemoryStoragePerExecutor| 25g | Maximum amount of memory allowed for in-memory storage.  Relevant only for ChunkedAgg.
+|spark.shuffle.rdma.<br/>shuffleWriteMaxInMemoryStoragePerExecutor| 25g | Maximum amount of memory allowed for in-memory storage.  Relevant only for ChunkedAgg.
