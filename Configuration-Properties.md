@@ -21,3 +21,13 @@
 |spark.shuffle.rdma.rdmaCmEventTimeout   | 20000    | The amount of time to wait (in microseconds) for RDMA CM events before failing. A value of -1 means to wait forever.
 |spark.shuffle.rdma.teardownListenTimeout| 50       | The amount of time to wait (in microseconds) for RDMA disconnect events before failing. A value of -1 means to wait forever.
 |spark.shuffle.rdma.resolvePathTimeout   | 2000     | The amount of time to wait (in microseconds) for RDMA resolve address and resolve route events before failing. A value of -1 means to wait forever.
+
+#### Shuffle Properties
+| Property Name                          | Default  | Description |
+| :-------------                         | :-----:  | :---------- |
+|spark.shuffle.rdma.shuffleReadBlockSize | 8m       | The transfer size to be used for block fetches on shuffle read operations.  The SparkRDMA layer will aggregate the blocks into a single buffer until it reaches this size.
+|spark.shuffle.rdma.maxBytesInFlight     | 128m     | Maximum bytes that shuffle read operations will attempt to fetch at any given moment.  If this threshold is reached, then fetches will resume only once outstanding requests complete. 
+|spark.shuffle.rdma.shuffleWriteChunkSize| 128k     | Size of the interim buffers used in the shuffle writer. Only relevant for ChunkedAgg.
+|spark.shuffle.rdma.shuffleWriteFlushSize| 256k     | Threshold size where chunks are flushed into storage.  Relevant only for ChunkedAgg.
+|spark.shuffle.rdma.shuffleWriteBlockSize| 8m       | The storage block size used for the shuffle writer.  When using ChunkedAgg, it's the size of each memory buffer used to store ShuffleWrite data. In “Wrapper” mode, it's the size of each file mapping – e.g. a 120MB file is broken down into 8MB sized file mappings.
+|spark.shuffle.rdma.shuffleWriteMaxInMemoryStoragePerExecutor| 25g | Maximum amount of memory allowed for in-memory storage.  Relevant only for ChunkedAgg.
