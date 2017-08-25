@@ -18,9 +18,9 @@
 #### RDMA Timeout Properties
 | Property Name                          | Default  | Min | Max | Description                                   |
 | :-------------                         | :-----:  | :--- | :--- | :-------------------------------------------- |
-|spark.shuffle.rdma.rdmaCmEventTimeout   | 20000    | -1 (infinite) | 60000 | The amount of time to wait (in microseconds) for RDMA CM events before failing. A value of -1 means to wait forever.
-|spark.shuffle.rdma.teardownListenTimeout| 50       | -1 (infinite) | 60000 | The amount of time to wait (in microseconds) for RDMA disconnect events before failing. A value of -1 means to wait forever.
-|spark.shuffle.rdma.resolvePathTimeout   | 2000     | -2 (infinite) | 60000 | The amount of time to wait (in microseconds) for RDMA resolve address and resolve route events before failing. A value of -1 means to wait forever.
+|spark.shuffle.rdma.rdmaCmEventTimeout   | 20000    | -1 (infinite) | 60000 | The amount of time to wait (in milliseconds) for RDMA CM events before failing. A value of -1 means to wait forever.
+|spark.shuffle.rdma.teardownListenTimeout| 50       | -1 (infinite) | 60000 | The amount of time to wait (in milliseconds) for RDMA disconnect events before failing. A value of -1 means to wait forever.
+|spark.shuffle.rdma.resolvePathTimeout   | 2000     | -2 (infinite) | 60000 | The amount of time to wait (in milliseconds) for RDMA resolve address and resolve route events before failing. A value of -1 means to wait forever.
 
 #### Shuffle Properties
 | Property Name                          | Default  | Min | Max | Description                                   |
