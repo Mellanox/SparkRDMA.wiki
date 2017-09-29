@@ -37,4 +37,4 @@
 | :-------------                         | :-------------: | :-------------------------------------------- |
 |spark.shuffle.rdma.shuffleReadBlockSize | 8m/0/512m | The transfer size to be used for block fetches on shuffle read operations.  The SparkRDMA layer will aggregate the blocks into a single buffer until it reaches this size. When set to "0", no aggregation will be performed on the reader side.
 |spark.shuffle.rdma.maxBytesInFlight     | 128m/128k/100g | Maximum bytes that shuffle read operations will attempt to fetch at any given moment.  If this threshold is reached, then fetches will resume only once outstanding requests complete.
-|spark.shuffle.rdma.partitionLocationFetchTimeout| 30000/1000/MAX_INT | The amount of time to wait (in milliseconds) for fetching Shuffle metadata
+|spark.shuffle.rdma.<br/>partitionLocationFetchTimeout| 30000/1000/MAX_INT | The amount of time to wait (in milliseconds) for fetching Shuffle metadata
