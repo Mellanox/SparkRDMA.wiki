@@ -1,6 +1,6 @@
 [HiBench](https://github.com/intel-hadoop/HiBench) is a big data benchmark suite that helps evaluate different big data frameworks in terms of speed, throughput and system resource utilizations.  It contains a set of Hadoop, Spark and streaming workloads, including Sort, WordCount, TeraSort, Sleep, SQL, PageRank, Nutch indexing, Bayes, Kmeans, NWeight and enhanced DFSIO, etc.
 
-Steps to reproduce Terasort result experiment:
+# Steps to reproduce Terasort result experiment:
 1. Environment: 17 nodes 2x Intel Xeon E5-2697 v3 @ 2.60GHz, 30 cores per Worker, 256GB RAM, non-flash storage (HDD), Mellanox ConnectX-4 network adapter with 100GbE RoCE fabric, connected with a Mellanox Spectrum switch.
 2. Apache hadooop-2.7.4, hdfs (1 namenode, 16 datanodes).
 3. Spark-2.2 standalone 17 nodes 
@@ -43,3 +43,25 @@ ScalaSparkTerasort 2018-03-26    19:17:13  189000000000         52.166          
 13. Overall improvement:
 
 ![](https://user-images.githubusercontent.com/1121987/37930913-cdc3591c-314c-11e8-9794-d30db5900751.png)
+
+#Steps to reproduce Scala sort result:
+1. In `HiBench/conf/hibench.conf` set:
+```
+hibench.scale.profile bigdata
+# Mapper number in hadoop, partition number in Spark
+hibench.default.map.parallelism         1000
+
+# Reducer nubmer in hadoop, shuffle partition number in Spark
+hibench.default.shuffle.parallelism     7000
+```
+2.  Run `HiBench/bin/workloads/micro/sort/prepare/prepare.sh` and `HiBench/bin/workloads/micro/sort/spark/run.sh`
+3. Open `HiBench/report/hibench.report`:
+```
+Type               Date          Time      Input_data_size      Duration(s)          Throughput(bytes/s)  Throughput/node
+ScalaSparkSort     2018-04-03    19:13:24  307962225944         37.898               8126081216           8126081216
+ScalaSparkSort     2018-04-03    21:16:56  307962098703         48.608               6335625796           6335625796
+```
+4. Overall improvement:
+
+![ScalaSort results](https://user-images.githubusercontent.com/1121987/38267993-ac3089d4-3785-11e8-91f9-016d363a8fb1.png)
+
