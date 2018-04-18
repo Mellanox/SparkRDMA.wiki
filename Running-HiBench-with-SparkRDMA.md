@@ -42,7 +42,7 @@ ScalaSparkTerasort 2018-03-26    19:17:13  189000000000         52.166          
 ```
 13. Overall improvement:
 
-![](https://user-images.githubusercontent.com/1121987/37930913-cdc3591c-314c-11e8-9794-d30db5900751.png)
+![](https://user-images.githubusercontent.com/1121987/38248890-83097350-3752-11e8-8aba-5cc8ed89a9b2.png)
 
 Steps to reproduce Scala sort result:
 1. In `HiBench/conf/hibench.conf` set:
