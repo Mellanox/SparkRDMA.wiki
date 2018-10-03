@@ -13,7 +13,7 @@ hibench.scale.profile bigdata
 hibench.default.map.parallelism         1000
 
 # Reducer nubmer in hadoop, shuffle partition number in Spark
-hibench.default.shuffle.parallelism     7000
+hibench.default.shuffle.parallelism     15000
 ```
 7. Set in `HiBench/conf/workloads/micro/terasort.conf`:
 ```
@@ -27,11 +27,14 @@ ScalaSparkTerasort 2018-03-26    19:13:52  189000000000         79.931          
 ```
 10. Add to `HiBench/conf/spark.conf`:
 ```
-spark.driver.extraClassPath /PATH/TO/spark-rdma-2.0-for-spark-SPARK_VERSION-jar-with-dependencies.jar
-spark.executor.extraClassPath /PATH/TO/spark-rdma-2.0-for-spark-SPARK_VERSION-jar-with-dependencies.jar
+spark.driver.extraClassPath /PATH/TO/spark-rdma-3.0-for-spark-SPARK_VERSION-jar-with-dependencies.jar
+spark.executor.extraClassPath /PATH/TO/spark-rdma-3.0-for-spark-SPARK_VERSION-jar-with-dependencies.jar
 spark.shuffle.manager org.apache.spark.shuffle.rdma.RdmaShuffleManager
 spark.shuffle.compress false
 spark.shuffle.spill.compress false
+spark.broadcast.compress false
+spark.broadcast.checksum false
+spark.locality.wait 0
 ```
 11. Run `HiBench/bin/workloads/micro/terasort/spark/run.sh`
 12. Open `HiBench/report/hibench.report`:
@@ -44,24 +47,31 @@ ScalaSparkTerasort 2018-03-26    19:17:13  189000000000         52.166          
 
 ![](https://user-images.githubusercontent.com/1121987/38248890-83097350-3752-11e8-8aba-5cc8ed89a9b2.png)
 
-Steps to reproduce Scala sort result:
-1. In `HiBench/conf/hibench.conf` set:
-```
-hibench.scale.profile bigdata
-# Mapper number in hadoop, partition number in Spark
-hibench.default.map.parallelism         1000
+Steps to reproduce Pagerank result:
 
-# Reducer nubmer in hadoop, shuffle partition number in Spark
-hibench.default.shuffle.parallelism     7000
+Environment: 
+1. Apache hadooop-2.7.4, hdfs + yarn (1 namenode, 5 datanodes).
+2. Spark-2.2 yarn 6 nodes: 
 ```
-2.  Run `HiBench/bin/workloads/micro/sort/prepare/prepare.sh` and `HiBench/bin/workloads/micro/sort/spark/run.sh`
+spark.executor.memory  160g
+hibench.yarn.executor.num     5
+hibench.yarn.executor.cores   20
+```
+3. In `HiBench/conf/hibench.conf` set:
+```
+hibench.scale.profile gigantic
+hibench.default.map.parallelism         8000
+hibench.default.shuffle.parallelism     8000
+spark.default.parallelism               15000
+```
+4.  Run `HiBench/bin/workloads/websearch/pagerank/prepare/prepare.sh` and `HiBench/bin/workloads/websearch/pagerank/spark/run.sh`
 3. Open `HiBench/report/hibench.report`:
 ```
 Type               Date          Time      Input_data_size      Duration(s)          Throughput(bytes/s)  Throughput/node
-ScalaSparkSort     2018-04-03    19:13:24  307962225944         37.898               8126081216           8126081216
-ScalaSparkSort     2018-04-03    21:16:56  307962098703         48.608               6335625796           6335625796
+ScalaSparkPagerank 2018-10-03    15:07:28  19933175464          2184.023             9126815              1825363
+ScalaSparkPagerank 2018-10-03    15:07:28  19933175464          1086.578             18344899             3668979
 ```
 4. Overall improvement:
 
-![ScalaSort results](https://user-images.githubusercontent.com/1121987/38267993-ac3089d4-3785-11e8-91f9-016d363a8fb1.png)
+![Pagerank results](https://user-images.githubusercontent.com/1121987/44669579-ec058a80-aa28-11e8-8ecf-4a66134021e6.png)
 
