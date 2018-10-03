@@ -8,7 +8,9 @@
 |spark.shuffle.rdma.portMaxRetries       | 16/1/1000 | Maximum number of attempts to bind to an RDMA port before failing.  Each retry will increment the previously attempted port number by 1.  This value applies to both the RDMA driverPort and RDMA executorPort.
 |spark.shuffle.rdma.cpuList              | All CPUs/--/-- | The list of CPUs that should be used by the RDMA services for thread creation and event processing.  It is recommended to only use the CPU cores associated with the NUMA node that the Mellanox NIC is attached to.  The parameter should be specified as a comma separated list, but can also take a hyphenated range. Invalid syntax will result in reverting to the default value.  Examples: 1,3,5 or 1-5, or 1-4,10-12
 |spark.shuffle.rdma.useOdp               | false | On-Demand-Paging (ODP) is a technique to ease the memory registration. Applications do not need to pin down the underlying physical pages of the address space, and track the validity of the mappings. Rather, the HCA (Host Channel Adapter) requests the latest translations from the OS when pages are not present, and the OS invalidates translations which are no longer valid due to either non-present pages or mapping changes. [See more...](https://community.mellanox.com/docs/DOC-2898)
-|spark.shuffle.rdma.maxAggPrealloc       | 0/0/10g | The amount of memory to preallocate for RDMA buffers 
+|spark.shuffle.rdma.collectOdpStats      |true | Collect and report [ODP statistics](https://community.mellanox.com/docs/DOC-2898#jive_content_id_ODP_Statistics)
+|spark.shuffle.rdma.device.num           | 0   | Device number to get ODP stats from sysfs (`/sys/class/infiniband_verbs/uverbs$DEVICE_NUMBER`/) (only if `spark.shuffle.rdma.useOdp=true` and `spark.shuffle.rdma.collectOdpStats=true`) 
+|spark.shuffle.rdma.preAllocateBuffers   |     | Comma separated list of buffer size : buffer count pairs. E.g. 4k:1000,16k:500
 
 #### RDMA Queue Pair (QP) Properties
 | Property Name                          | Default/Min/Max | Description                                   |
@@ -35,5 +37,5 @@
 | Property Name                          | Default/Min/Max | Description                                   |
 | :-------------                         | :-------------: | :-------------------------------------------- |
 |spark.shuffle.rdma.shuffleReadBlockSize | 256k/0/512m | The transfer size to be used for block fetches on shuffle read operations.  The SparkRDMA layer will aggregate the blocks into a single buffer until it reaches this size. When set to "0", no aggregation will be performed on the reader side.
-|spark.shuffle.rdma.maxBytesInFlight     | 1m/128k/100g | Maximum bytes that shuffle read operations will attempt to fetch at any given moment.  If this threshold is reached, then fetches will resume only once outstanding requests complete.
+|spark.shuffle.rdma.maxBytesInFlight     | 64m/128k/100g | Maximum bytes that shuffle read operations will attempt to fetch at any given moment.  If this threshold is reached, then fetches will resume only once outstanding requests complete.
 |spark.shuffle.rdma.<br/>partitionLocationFetchTimeout| 30000/1000/MAX_INT | The amount of time to wait (in milliseconds) for fetching Shuffle metadata
