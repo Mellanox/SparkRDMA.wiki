@@ -5,9 +5,11 @@ acheiving optimal performance may require additional system and/or network adapt
 [MLNX\_OFED](http://www.mellanox.com/page/products_dyn?product_family=26&mtag=linux_sw_drivers)
 drivers for your OS.
 
-* Infiniband networks are inherently lossless.  They incorporate a link level flow control to ensure that packets are not dropped within the fabric.  RoCE implements the Infiniband protocol over a standard ethernet/IP network, which can be lossy.  Due to the performance implications of a lossy network when running RoCE, it is recommended to enable flow control within your fabric.  To check the flow control settings for Mellanox network adapters:
+* Infiniband networks are inherently lossless.  They incorporate a link level flow control to ensure that packets are not dropped within the fabric.  RoCE implements the Infiniband protocol over a standard ethernet/IP network, which can be lossy.  Due to the performance implications of a lossy network when running RoCE, it is recommended to enable flow control within your fabric.  
 
-    ```
+Easiest option to enable flow control is to set global pause. To check the global pause settings for Mellanox network adapters:
+
+```
     ethtool -a <mlnx interface name>
 
     $ ethtool -a ens2
@@ -15,11 +17,11 @@ drivers for your OS.
     Autonegotiate:      off
     RX:         off
     TX:         off
-    ```
+```
 
-    If the RX and TX settings are turned off, then they should be enabled:
+If the RX and TX settings are turned off, then they should be enabled:
 
-    ```
+```
     $ ethtool -A ens2 rx on tx on
 
     $ ethtool -a ens2
@@ -27,8 +29,8 @@ drivers for your OS.
     Autonegotiate:      off
     RX:         on
     TX:         on
-    ```
-More information can be found in the Mellanox community post: [Lossless RoCE Configuration for Linux Drivers in DSCP-Based QoS Mode](https://community.mellanox.com/docs/DOC-2881)
+```
+Another approach is to run RoCE over a lossless network, in DSCP-based QoS mode, as described in Mellanox community post: [Lossless RoCE Configuration for Linux Drivers in DSCP-Based QoS Mode](https://community.mellanox.com/docs/DOC-2881)
 * After enabling flow control on the adapters, it should also be done on the switch.  When using Mellanox switches you can run the following commands on individual ports, or provide a range:
 
     ```
@@ -116,31 +118,7 @@ which will cause performance degradation.  Running mlnx\_tune requires superuser
 
     Mellanox Technologies - System Report
 
-    Operation System Status
-    RH7.2
-    3.10.0-327.el7.x86_64
-
-    CPU Status
-    Intel Intel(R) Xeon(R) CPU E5-2683 v4 @ 2.10GHz N/A
-    OK: Frequency 2599.98MHz
-
-    Hyper Threading Status
-    INACTIVE
-
-    IRQ Balancer Status
-    ACTIVE
-
-    Firewall Status
-    NOT PRESENT
-    IP table Status
-    INACTIVE
-    IPv6 table Status
-    INACTIVE
-
-    Driver Status
-    OK: MLNX_OFED_LINUX-3.4-2.1.8.0 (OFED-3.4-2.1.8)
-
-    ConnectX-4 Device Status on PCI 03:00.0
+    ConnectX-5 Device Status on PCI 03:00.0
     FW version 12.18.2000
     OK: PCI Width x16
     OK: PCI Speed 8GT/s
