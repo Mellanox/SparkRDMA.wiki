@@ -6,7 +6,7 @@ achieving optimal performance may require additional system and/or network adapt
 drivers for your OS.
 
 * If you are using an Ethernet fabric, be sure to correctly configure flow control, as described in the following page: ["Flow Control and QoS configuration for RoCE fabrics"
-](https://github.com/Mellanox/SparkRDMA/wiki/Flow-Control-and-QoS-configuration-for-RoCE-fabrics) wiki page.
+](https://github.com/Mellanox/SparkRDMA/wiki/Flow-Control-and-QoS-configuration-for-RoCE-fabrics).
  
 * Prior to running any SparkRDMA jobs, you should first test the point to point performance between
 nodes to ensure you are achieving expected results.  This can be done using the ib\_send\_bw utility
