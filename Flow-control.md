@@ -35,6 +35,7 @@ After enabling flow control on the adapters, it should also be done on the switc
 mellanox-switch [standalone: master] (config) # interface ethernet 1/1-1/32 flowcontrol receive on force
 mellanox-switch [standalone: master] (config) # interface ethernet 1/1-1/32 flowcontrol send on force
 ```
+If you are using a switch from another vendor, then you will need to refer to their documentation for enabling global pause (IEEE 802.3x port based flow control).
 
 ## Priority Flow Control (PFC) ##
 IEEE 802.1Qbb PFC extends the basic IEEE 802.3x to multiple classes (8 classes). It enables applications that require flow control to coexist on the same link with applications that can manage without flow control. PFC defines each one of the eight different types of flows that can be subject to flow control. In case of L2 network, PFC uses the priority bits within the VLAN tag (IEEE 802.1p) to differentiate up to eight types of flows that can be subject to flow control (each one independently).
