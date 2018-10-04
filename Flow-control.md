@@ -53,6 +53,8 @@ In this example, when QoS is enabled, there are three traffic classes: TC1, TC2,
 
 ![qos](https://user-images.githubusercontent.com/1121987/46471155-bef38700-c7e1-11e8-9416-f2f0beef233c.png)
 
+More information can be found on [Understanding QoS Configuration for RoCE](https://community.mellanox.com/docs/DOC-2894) document.
+
 ### Lossless fabric with L3(DSCP) configuration
 
 Check the flow control settings for Mellanox network adapters by running the command: 
