@@ -1,55 +1,17 @@
 * Mellanox aims to provide the best out-of-box performance possible, however, in some cases,
-acheiving optimal performance may require additional system and/or network adapter configurations.
+achieving optimal performance may require additional system and/or network adapter configurations.
 
-* As a starting point, it is always recommend to download and install the latest
+* As a starting point, it is always recommended to download and install the latest
 [MLNX\_OFED](http://www.mellanox.com/page/products_dyn?product_family=26&mtag=linux_sw_drivers)
 drivers for your OS.
 
-* Infiniband networks are inherently lossless.  They incorporate a link level flow control to ensure that packets are not dropped within the fabric.  RoCE implements the Infiniband protocol over a standard ethernet/IP network, which can be lossy.  Due to the performance implications of a lossy network when running RoCE, it is recommended to enable flow control within your fabric.  
-
-Easiest option to enable flow control is to set global pause. To check the global pause settings for Mellanox network adapters:
-
-```
-    ethtool -a <mlnx interface name>
-
-    $ ethtool -a ens2
-    Pause parameters for ens2:
-    Autonegotiate:      off
-    RX:         off
-    TX:         off
-```
-
-If the RX and TX settings are turned off, then they should be enabled:
-
-```
-    $ ethtool -A ens2 rx on tx on
-
-    $ ethtool -a ens2
-    Pause parameters for ens2:
-    Autonegotiate:      off
-    RX:         on
-    TX:         on
-```
-Another approach is to run RoCE over a lossless network, in DSCP-based QoS mode, as described in Mellanox community post: [Lossless RoCE Configuration for Linux Drivers in DSCP-Based QoS Mode](https://community.mellanox.com/docs/DOC-2881)
-* After enabling flow control on the adapters, it should also be done on the switch.  When using Mellanox switches you can run the following commands on individual ports, or provide a range:
-
-    ```
-    mellanox-switch [standalone: master] (config) # interface ethernet 1/1-1/32 flowcontrol receive on force
-    mellanox-switch [standalone: master] (config) # interface ethernet 1/1-1/32 flowcontrol send on force
-    ```
-More information can be found in the Mellanox community post: [Lossless RoCE Configuration for MLNX-OS Switches in DSCP-Based QoS Mode](https://community.mellanox.com/docs/DOC-3017)
-* You can validate the settings by running:
-
-    `mellanox-switch [standalone: master] (config) # show running-config`
-
-* If you are using a switch from another vendor, then you will need to refer to their documentation for enabling global pause (IEEE 802.3x port based flow control)
-
+* Configure flow control, as described [in a correspondent](https://github.com/Mellanox/SparkRDMA/wiki/Flow-control) wiki page.
+ 
 * Prior to running any SparkRDMA jobs, you should first test the point to point performance between
-nodes to ensure you are acheiving expected results.  This can be done using the ib\_send\_bw utility
+nodes to ensure you are achieving expected results.  This can be done using the ib\_send\_bw utility
 provided in the MLNX\_OFED package.
 
-    ib\_send\_bw is a client/server utility.  First you must start the server instance.  The
-utility will default to the first adapter it finds within the system.  If you have multiple
+    ib\_send\_bw is a client/server utility.  First, you must start the server instance.  The utility will default to the first adapter it finds within the system.  If you have multiple
 devices within the same system, then you will need to use the -D flag to specify the correct
 interface.  The ibdev2netdev command will give you the mapping from RDMA device name to
 ethernet device name:
