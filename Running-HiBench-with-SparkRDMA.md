@@ -1,11 +1,11 @@
-[HiBench](https://github.com/intel-hadoop/HiBench) is a big data benchmark suite that helps evaluate different big data frameworks in terms of speed, throughput and system resource utilizations.  It contains a set of Hadoop, Spark and streaming workloads, including Sort, WordCount, TeraSort, Sleep, SQL, PageRank, Nutch indexing, Bayes, Kmeans, NWeight and enhanced DFSIO, etc.
+[HiBench](https://github.com/intel-hadoop/HiBench) is a big data benchmark suite that can be used to evaluate different big data frameworks in terms of speed, throughput and system resource utilizations.  It contains a set of Hadoop, Spark and streaming workloads, including Sort, WordCount, TeraSort, Sleep, SQL, PageRank, Nutch indexing, Bayes, Kmeans, NWeight and enhanced DFSIO, etc.
 
-Steps to reproduce Terasort result experiment:
-1. Environment: 17 nodes 2x Intel Xeon E5-2697 v3 @ 2.60GHz, 30 cores per Worker, 256GB RAM, non-flash storage (HDD), Mellanox ConnectX-4 network adapter with 100GbE RoCE fabric, connected with a Mellanox Spectrum switch.
-2. Apache hadooop-2.7.4, hdfs (1 namenode, 16 datanodes).
+## Experiment #1: TeraSort
+1. Environment: 17 nodes with 2x Intel Xeon E5-2697 v3 @ 2.60GHz, 30 cores per Worker, 256GB RAM, non-flash storage (HDD), Mellanox ConnectX-4 network adapter with 100GbE RoCE fabric, connected with a Mellanox Spectrum switch
+2. Apache hadoop-2.7.4 HDFS (1 namenode, 16 datanodes)
 3. Spark-2.2 standalone 17 nodes 
 4. [Setup HiBench](https://github.com/intel-hadoop/HiBench/blob/master/docs/build-hibench.md)
-5. [Configure](https://github.com/intel-hadoop/HiBench/blob/master/docs/run-sparkbench.md)  Hadoop and Spark settings in HiBench `conf` directory.
+5. [Configure](https://github.com/intel-hadoop/HiBench/blob/master/docs/run-sparkbench.md)  Hadoop and Spark settings in HiBench `conf` directory
 6. In `HiBench/conf/hibench.conf` set:
 ```
 hibench.scale.profile bigdata
@@ -47,11 +47,13 @@ ScalaSparkTerasort 2018-03-26    19:17:13  189000000000         52.166          
 
 ![](https://user-images.githubusercontent.com/1121987/38248890-83097350-3752-11e8-8aba-5cc8ed89a9b2.png)
 
-Steps to reproduce Pagerank result:
+## Experiment #2: PageRank
 
-Environment: 
-1. Apache hadooop-2.7.4, hdfs + yarn (1 namenode, 5 datanodes).
-2. Spark-2.2 yarn 6 nodes: 
+1. Environment: 6 nodes with 2x Intel Xeon E5-2697 v3 @ 2.60GHz, 30 cores per Worker, 256GB RAM, non-flash storage (HDD), Mellanox ConnectX-4 network adapter with 100GbE RoCE fabric, connected with a Mellanox Spectrum switch
+2. Apache hadoop-2.7.4 HDFS (1 namenode, 5 datanodes)
+3. Spark-2.2 in YARN mode with 6 nodes
+4. [Setup HiBench](https://github.com/intel-hadoop/HiBench/blob/master/docs/build-hibench.md)
+5. [Configure](https://github.com/intel-hadoop/HiBench/blob/master/docs/run-sparkbench.md)  Hadoop and Spark settings in HiBench `conf` directory
 ```
 spark.executor.memory  160g
 hibench.yarn.executor.num     5
