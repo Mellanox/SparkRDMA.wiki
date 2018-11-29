@@ -27,8 +27,8 @@ ScalaSparkTerasort 2018-03-26    19:13:52  189000000000         79.931          
 ```
 10. Add to `HiBench/conf/spark.conf`:
 ```
-spark.driver.extraClassPath /PATH/TO/spark-rdma-3.0-for-spark-SPARK_VERSION-jar-with-dependencies.jar
-spark.executor.extraClassPath /PATH/TO/spark-rdma-3.0-for-spark-SPARK_VERSION-jar-with-dependencies.jar
+spark.driver.extraClassPath /PATH/TO/spark-rdma-3.1-for-spark-SPARK_VERSION-jar-with-dependencies.jar
+spark.executor.extraClassPath /PATH/TO/spark-rdma-3.1-for-spark-SPARK_VERSION-jar-with-dependencies.jar
 spark.shuffle.manager org.apache.spark.shuffle.rdma.RdmaShuffleManager
 spark.shuffle.compress false
 spark.shuffle.spill.compress false
